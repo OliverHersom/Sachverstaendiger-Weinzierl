@@ -9,10 +9,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // Uncomment after the domain's zone is active in Cloudflare (see README).
-  // "routes": [
-  //   { "pattern": "sachverstaendiger-weinzierl.de", "custom_domain": true },
-  //   { "pattern": "www.sachverstaendiger-weinzierl.de", "custom_domain": true }
-  // ],
+  // Custom domains: Cloudflare manages the DNS records and SSL certificates for these.
+  "routes": [
+    { "pattern": "sachverstaendiger-weinzierl.de", "custom_domain": true },
+    { "pattern": "www.sachverstaendiger-weinzierl.de", "custom_domain": true }
+  ],
   "observability": { "enabled": true }
 }

@@ -23,7 +23,10 @@ Before the first deploy, run `npx wrangler login` once.
 
 URLs work without the `.html` extension: `/impressum` serves `impressum.html`. Unknown paths serve `404.html`.
 
-## Moving the domain to Cloudflare (one-time)
+## Moving the domain to Cloudflare (done on 2026-12-10)
+
+The domain is live on this Worker. Both `sachverstaendiger-weinzierl.de` and `www` are custom domains in
+`wrangler.jsonc`. The `workers.dev` address is disabled. These steps are kept for reference:
 
 1. In the Cloudflare dashboard, use **Add a domain** → `sachverstaendiger-weinzierl.de` on the Free plan.
 2. Check that Cloudflare imported the existing records. **Keep the email records**, or the client stops
