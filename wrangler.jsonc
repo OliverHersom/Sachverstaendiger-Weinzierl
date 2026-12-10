@@ -2,13 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sachverstaendiger-weinzierl",
   "compatibility_date": "2026-12-01",
-  // Static site only: Cloudflare serves the files in ./public, no Worker script needed.
+  // The Worker script only handles /api/* (the contact form). Everything else is served from ./public.
+  "main": "src/index.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // /impressum serves impressum.html, unknown paths get 404.html with status 404.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Cloudflare Email Service. On the Free plan it can only send to verified destination addresses.
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "ernst.weinzierl@t-online.de", "remote": true }
+  ],
   // Custom domains: Cloudflare manages the DNS records and SSL certificates for these.
   "routes": [
     { "pattern": "sachverstaendiger-weinzierl.de", "custom_domain": true },
