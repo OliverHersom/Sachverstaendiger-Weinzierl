@@ -1,0 +1,12 @@
+{
+  "name": "sachverstaendiger-weinzierl",
+  "private": true,
+  "description": "Website von Ernst Weinzierl (Sachverständiger), statisch gehostet auf Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
