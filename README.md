@@ -6,9 +6,9 @@ It is hosted as a **Cloudflare Worker with static assets**. The domain is regist
 ## Layout
 
 ```
-public/          the website (Webflow export: HTML, CSS, JS, images, fonts)
-src/index.js     Worker script: handles POST /api/contact, everything else comes from public/
-wrangler.jsonc   Cloudflare Worker configuration
+public/                   the website (Webflow export: HTML, CSS, JS, images, fonts)
+public/css/custom.css     styles added after the export (e.g. the contact cards)
+wrangler.jsonc            Cloudflare Worker configuration (static assets only, no script)
 package.json     scripts for local preview and deploy
 ```
 
@@ -49,30 +49,16 @@ The domain is live on this Worker. Both `sachverstaendiger-weinzierl.de` and `ww
 4. In `wrangler.jsonc`, uncomment the `routes` block and run `npm run deploy`.
    Cloudflare then creates the DNS records and SSL certificate for both hostnames.
 
-## Contact form
+## Contact section
 
-`public/js/contact-form.js` takes over the form from `webflow.js` and posts it to `/api/contact`.
-`src/index.js` checks the fields, drops spam caught by the hidden `website` field, and emails the message
-through **Cloudflare Email Service** (`send_email` binding `EMAIL` in `wrangler.jsonc`).
-The visitor's address is set as Reply-To, so answering the email goes straight to them.
-
-On the Workers Free plan, Email Service only sends to **verified** addresses. That's fine here,
-because every message goes to `ernst.weinzierl@t-online.de`. One-time setup in the Cloudflare dashboard:
-
-1. **Compute → Email Service → Email Sending → onboard `sachverstaendiger-weinzierl.de`.**
-   Before that, add a DMARC record so Cloudflare doesn't create a strict one (`p=reject`)
-   that could block the client's normal mail sent through Hetzner:
-   `TXT _dmarc` → `v=DMARC1; p=none;`
-   Onboarding only adds records under `cf-bounce` and `cf-bounce._domainkey`. The Hetzner MX stays.
-   **Do not enable Email Routing**: it replaces the MX records.
-2. **Email Routing → Destination addresses → add `ernst.weinzierl@t-online.de`.**
-   Ernst has to click the verification link in the email he receives.
-
-If either step is missing, the form shows its error message, which tells visitors to write directly.
-Errors are logged in the Worker's logs (`contact form send failed …`).
+There is no contact form. The "Kontakt" section on the home page shows two clickable cards,
+phone (`tel:+4987416387`) and email (`mailto:ernst.weinzierl@t-online.de`). Their styles are in
+`public/css/custom.css`. The same contact details also appear in the footer of every page and in the
+structured data (`application/ld+json`) at the top of `index.html`.
 
 ## Known open issues
 
 - **Privacy policy**: `datenschutz.html` still names Webflow and IONOS as hosting providers.
-  It should name Cloudflare as hosting and contact-form email provider.
+  It should name Cloudflare as the host. Its "Kontaktformular" section (including Google reCAPTCHA)
+  no longer applies, because the site has no form.
 - **jQuery** still loads from Webflow's CDN (`d3e54v103j8qbb.cloudfront.net`). It should be copied to `public/js/`.

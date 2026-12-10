@@ -1,0 +1,122 @@
+/* Additions made after the Webflow export. Uses the same tokens as sachverstandiger-weinzierl.webflow.css. */
+
+/* Kontakt: intro under the heading */
+.contact-intro {
+  max-width: 560px;
+  margin: 4px auto 0;
+  text-align: center;
+}
+
+/* Kontakt: two clickable cards (phone, email) */
+.contact-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  padding: 45px;
+  color: var(--primary--white);
+  text-decoration: none;
+  background-color: #ffffff0d;
+  border: 1px solid #ffffff33;
+  border-radius: 1px;
+  transition: background-color .2s, border-color .2s;
+}
+
+.contact-card:hover,
+.contact-card:focus-visible {
+  background-color: #ffffff14;
+  border-color: var(--primary--gold);
+}
+
+.contact-card:focus-visible {
+  outline: 2px solid var(--primary--gold);
+  outline-offset: 4px;
+}
+
+.contact-card-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.contact-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-card-value {
+  color: var(--primary--white);
+  font-family: Frankruhllibre Variablefont Wght, Times New Roman, sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.contact-card-value .nowrap {
+  white-space: nowrap;
+}
+
+.contact-card-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 22px;
+  border-top: 1px solid #ffffff1f;
+  color: var(--primary--gold);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.contact-card-arrow {
+  font-size: 18px;
+  transition: transform .2s;
+}
+
+.contact-card:hover .contact-card-arrow,
+.contact-card:focus-visible .contact-card-arrow {
+  transform: translateX(4px);
+}
+
+@media screen and (max-width: 991px) {
+  .contact-card {
+    padding: 34px 26px;
+  }
+
+  .contact-card-value {
+    font-size: 26px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .contact-card {
+    gap: 26px;
+    padding: 24px 20px;
+  }
+
+  .contact-card-value {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-card,
+  .contact-card-arrow {
+    transition: none;
+  }
+}
