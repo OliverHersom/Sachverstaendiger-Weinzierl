@@ -114,6 +114,17 @@
   }
 }
 
+/* 404 page */
+.not-found {
+  min-height: calc(100vh - 110px);
+}
+
+.not-found-button {
+  margin-top: 45px;
+  color: var(--primary--main);
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .contact-card,
   .contact-card-arrow {

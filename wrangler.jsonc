@@ -14,5 +14,6 @@
     { "pattern": "sachverstaendiger-weinzierl.de", "custom_domain": true },
     { "pattern": "www.sachverstaendiger-weinzierl.de", "custom_domain": true }
   ],
-  "observability": { "enabled": true }
+  // No own request logs: the privacy policy says we keep no access logs.
+  "observability": { "enabled": false }
 }

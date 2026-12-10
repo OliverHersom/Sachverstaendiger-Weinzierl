@@ -56,9 +56,12 @@ phone (`tel:+4987416387`) and email (`mailto:ernst.weinzierl@t-online.de`). Thei
 `public/css/custom.css`. The same contact details also appear in the footer of every page and in the
 structured data (`application/ld+json`) at the top of `index.html`.
 
-## Known open issues
+## Privacy: no third parties
 
-- **Privacy policy**: `datenschutz.html` still names Webflow and IONOS as hosting providers.
-  It should name Cloudflare as the host. Its "Kontaktformular" section (including Google reCAPTCHA)
-  no longer applies, because the site has no form.
-- **jQuery** still loads from Webflow's CDN (`d3e54v103j8qbb.cloudfront.net`). It should be copied to `public/js/`.
+The site loads nothing from other servers and sets no cookies: fonts, jQuery
+(`public/js/jquery-3.5.1.min.js`, same file and hash as Webflow's CDN copy) and images are all local.
+That's why there is no cookie banner, and why the privacy policy (`datenschutz.html`) only names
+Cloudflare as the host. Worker logging (`observability`) is off, because the policy says we keep no access logs.
+
+**If you add anything external** (Google Maps, YouTube, analytics, web fonts from a CDN, a form service),
+update `datenschutz.html` and check whether a consent banner becomes necessary.
